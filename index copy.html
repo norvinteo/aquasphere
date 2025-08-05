@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aquasphere Marine Services - Your One-Stop Marine Solutions Partner</title>
+    <meta name="description" content="Comprehensive marine services including inspection, ship agency, and brokerage. Your trusted partner for all marine needs.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="#hero" class="logo">
+                    <img src="design-spec/assets/images/letterhead.png" alt="Aquasphere Marine Services">
+                </a>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#hero" class="nav-link">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#services" class="nav-link">Services</a></li>
+                    <li><a href="#why-choose-us" class="nav-link">Why Us</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+                <button class="nav-toggle" id="navToggle">
+                    <span class="hamburger"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-background">
+            <picture>
+                <source media="(max-width: 768px)" srcset="assets/images/hero/hero-ocean-bg-mobile.webp">
+                <source media="(min-width: 769px)" srcset="assets/images/hero/hero-ocean-bg.webp">
+                <img src="assets/images/hero/hero-ocean-bg.webp" alt="Deep blue ocean with cargo vessels during blue hour" class="hero-bg-image">
+            </picture>
+            <div class="hero-overlay"></div>
+            <div class="wave-overlay"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-logo">
+                    <img src="design-spec/assets/images/main.png" alt="Aquasphere Marine Services">
+                </div>
+                <h1 class="hero-title">Your One-Stop Marine Solutions Partner</h1>
+                <p class="hero-subtitle">Comprehensive marine services delivered with expertise and trust</p>
+                <a href="#services" class="btn btn-primary">
+                    Explore Our Services
+                    <i class="fas fa-arrow-down"></i>
+                </a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>Marine Excellence, Simplified</h2>
+            </div>
+            <div class="about-wrapper">
+                <div class="about-content">
+                    <p class="lead">At Aquasphere Marine Services, we streamline your marine operations with comprehensive solutions. From inspection to trading, we handle every aspect of your marine needs with professional expertise and proven reliability.</p>
+                    <div class="key-points">
+                        <div class="key-point">
+                            <i class="fas fa-users"></i>
+                            <span>Experienced marine professionals</span>
+                        </div>
+                        <div class="key-point">
+                            <i class="fas fa-globe"></i>
+                            <span>End-to-end service solutions</span>
+                        </div>
+                        <div class="key-point">
+                            <i class="fas fa-handshake"></i>
+                            <span>Global reach, local expertise</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-visual">
+                    <img src="assets/images/about/marine-professionals.webp" alt="Marine professionals reviewing navigation data" class="about-image" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Services</h2>
+                <p>Comprehensive marine solutions tailored to your needs</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="assets/images/services/marine-inspection.webp" alt="Marine surveyor inspecting vessel" loading="lazy">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <h3>Marine Inspection</h3>
+                        <p>Comprehensive vessel inspections and bunker surveys conducted by certified marine professionals using advanced mass flow meter equipment, ensuring precise fuel quantity verification and compliance with international maritime standards.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="assets/images/services/ship-agency.webp" alt="Container ship entering port with tugboat assistance" loading="lazy">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <i class="fas fa-anchor"></i>
+                        </div>
+                        <h3>Ship Agency Services</h3>
+                        <p>Full-service ship agency support including port clearances, crew changes, and vessel logistics management.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="assets/images/services/marine-trading.webp" alt="Maritime trading office with global shipping data" loading="lazy">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Marine Brokerage & Trading</h3>
+                        <p>Expert brokerage services and trading solutions for vessels, equipment, and marine resources.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section id="why-choose-us" class="why-choose-us">
+        <div class="wave-pattern"></div>
+        <div class="container">
+            <div class="section-header">
+                <h2>Your Trusted Marine Partner</h2>
+            </div>
+            <div class="value-points">
+                <div class="value-point">
+                    <div class="value-icon">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <h3>One-Stop Solution</h3>
+                    <p>All your marine needs under one roof</p>
+                </div>
+                <div class="value-point">
+                    <div class="value-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3>Expert Team</h3>
+                    <p>Decades of combined industry experience</p>
+                </div>
+                <div class="value-point">
+                    <div class="value-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3>Global Network</h3>
+                    <p>International reach with local expertise</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="contact-background">
+            <img src="assets/images/contact/malaysia-port.webp" alt="Malaysian port facility at dusk" class="contact-bg-image" loading="lazy">
+            <div class="contact-overlay"></div>
+        </div>
+        <div class="container">
+            <div class="section-header">
+                <h2>Get In Touch</h2>
+                <p>We're here to help with all your marine service needs</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+60 3-1234 5678</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@aquaspheremarine.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Office</h4>
+                            <p>Kuala Lumpur, Malaysia</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Operating Hours</h4>
+                            <p>Monday - Friday: 9:00 AM - 6:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-visual">
+                    <img src="design-spec/assets/images/main.png" alt="Aquasphere Marine Services" class="contact-logo">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <img src="design-spec/assets/images/letterhead.png" alt="Aquasphere Marine Services" class="footer-logo">
+                <div class="footer-links">
+                    <a href="#services">Services</a>
+                    <a href="#about">About</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <p class="copyright">© 2025 Aquasphere Marine Services Sdn Bhd. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom JavaScript -->
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

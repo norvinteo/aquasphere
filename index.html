@@ -3,304 +3,396 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aquasphere Marine Resources Sdn Bhd - Brand Guide</title>
-    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" href="assets/css/styles.css">
+    <title>Aquasphere Marine Services - Your One-Stop Marine Solutions Partner</title>
+    <meta name="description" content="Comprehensive marine services including inspection, ship agency, and brokerage. Your trusted partner for all marine needs.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/styles.css?v=4">
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
 </head>
 <body>
-    <!-- Progress Bar -->
-    <div class="progress-bar"></div>
-
     <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <img src="assets/images/letterhead.png" alt="Aquasphere Marine Resources" class="logo-nav-img">
-            <ul class="nav-menu">
-                <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
-                <li><a href="#logos" class="nav-link" data-section="logos">Logos</a></li>
-                <li><a href="#colors" class="nav-link" data-section="colors">Colors</a></li>
-                <li><a href="#typography" class="nav-link" data-section="typography">Typography</a></li>
-                <li><a href="#guidelines" class="nav-link" data-section="guidelines">Guidelines</a></li>
-            </ul>
-            <button class="menu-toggle">
-                <i class="fas fa-bars"></i>
-            </button>
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="#hero" class="logo">
+                    <img src="design-spec/assets/images/letterhead.png" alt="Aquasphere Marine Services">
+                </a>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#hero" class="nav-link">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#services" class="nav-link">Services</a></li>
+                    <li><a href="#why-choose-us" class="nav-link">Why Us</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+                <button class="nav-toggle" id="navToggle">
+                    <span class="hamburger"></span>
+                </button>
+            </div>
         </div>
     </nav>
 
-    <!-- Cover Section -->
-    <section id="home" class="cover">
-        <div class="aurora-layer-1"></div>
-        <div class="aurora-layer-2"></div>
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-background">
+            <picture>
+                <source media="(max-width: 768px)" srcset="assets/images/hero/hero-ocean-bg-mobile.webp">
+                <source media="(min-width: 769px)" srcset="assets/images/hero/hero-ocean-bg.webp">
+                <img src="assets/images/hero/hero-ocean-bg.webp" alt="Deep blue ocean with cargo vessels during blue hour" class="hero-bg-image">
+            </picture>
+            <div class="hero-overlay"></div>
+            <div class="wave-overlay"></div>
+        </div>
         <div class="container">
-            <div class="cover-content fade-in">
-                <img src="assets/images/main.png" alt="Aquasphere Marine Resources" class="cover-logo">
-                <p class="subtitle">Brand Guidelines 2025</p>
+            <div class="hero-content">
+                <div class="hero-logo">
+                    <img src="design-spec/assets/images/main.png" alt="Aquasphere Marine Services">
+                </div>
+                <h1 class="hero-title">Your One-Stop Marine Solutions Partner</h1>
+                <p class="hero-subtitle">Comprehensive marine services delivered with expertise and trust</p>
+                <a href="#services" class="btn btn-primary">
+                    Explore Our Services
+                    <i class="fas fa-arrow-down"></i>
+                </a>
             </div>
-            <div class="scroll-indicator">
-                <i class="fas fa-chevron-down"></i>
-            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
         </div>
     </section>
 
-
-    <!-- Logo Section -->
-    <section id="logos" class="logo-section">
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="about-bg-pattern"></div>
         <div class="container">
-            <div class="fade-in">
-                <h2>Logo Variations</h2>
-                <p>Our logo represents fluidity, innovation, and trust in marine resources. Each variation serves a specific purpose while maintaining brand consistency.</p>
-                
-                
-                <div class="logo-grid">
-                    <div class="logo-item" data-logo="assets/images/main.png">
-                        <div class="logo-container">
-                            <img src="assets/images/main.png" alt="Aquasphere Main Logo" class="logo-img">
-                        </div>
-                        <h3>Primary Logo</h3>
-                        <p>The main logo for general use across all media. Features our signature droplet resting on a wave, symbolizing our marine expertise.</p>
+            <div class="section-header">
+                <h2>Your Trusted Partner in Marine Excellence</h2>
+                <p class="section-subtitle">Delivering comprehensive marine solutions with precision and reliability</p>
+            </div>
+            
+            <!-- Hero Introduction -->
+            <div class="about-hero">
+                <div class="about-hero-content">
+                    <p class="lead">At Aquasphere Marine Services, we are committed to providing exceptional marine solutions that exceed industry standards. Our comprehensive approach combines technical expertise, cutting-edge technology, and unwavering dedication to deliver results you can trust.</p>
+                    <div class="about-cta">
+                        <a href="#services" class="btn btn-secondary">
+                            Discover Our Services
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
                     </div>
-                    
-                    <div class="logo-item" data-logo="assets/images/logo only.png">
-                        <div class="logo-container">
-                            <img src="assets/images/logo only.png" alt="Aquasphere Icon" class="logo-img">
-                        </div>
-                        <h3>Icon Only</h3>
-                        <p>For use in small spaces and social media profiles. The wave element is integrated into the droplet for brand continuity.</p>
+                </div>
+                <div class="about-hero-visual">
+                    <div class="image-frame">
+                        <img src="assets/images/about/marine-professionals.webp" alt="Marine professionals reviewing navigation data" class="about-image" loading="lazy">
+                        <div class="image-accent"></div>
                     </div>
-                    
-                    <div class="logo-item" data-logo="assets/images/letterhead.png">
-                        <div class="logo-container">
-                            <img src="assets/images/letterhead.png" alt="Aquasphere Letterhead" class="logo-img">
-                        </div>
-                        <h3>Letterhead Version</h3>
-                        <p>Optimized for business documents and stationery. Combines all elements in a horizontal layout for professional correspondence.</p>
+                    <div class="floating-card">
+                        <i class="fas fa-clock"></i>
+                        <span>24/7 Support</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Value Propositions -->
+            <div class="about-values">
+                <div class="value-prop">
+                    <div class="value-prop-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="value-prop-content">
+                        <h4>Certified Excellence</h4>
+                        <p>Our team of certified marine professionals brings deep industry knowledge and expertise to every project.</p>
+                    </div>
+                </div>
+                <div class="value-prop">
+                    <div class="value-prop-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <div class="value-prop-content">
+                        <h4>Comprehensive Solutions</h4>
+                        <p>From vessel inspection to marine trading, we provide end-to-end services under one trusted roof.</p>
+                    </div>
+                </div>
+                <div class="value-prop">
+                    <div class="value-prop-icon">
+                        <i class="fas fa-globe-asia"></i>
+                    </div>
+                    <div class="value-prop-content">
+                        <h4>Global Standards</h4>
+                        <p>We maintain international compliance and implement industry best practices in all our operations.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Service Philosophy -->
+            <div class="about-philosophy">
+                <div class="philosophy-header">
+                    <h3>Our Commitment to Excellence</h3>
+                    <p>We build lasting partnerships through consistent delivery and innovation</p>
+                </div>
+                <div class="philosophy-cards">
+                    <div class="philosophy-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h5>Performance Driven</h5>
+                        <p>We measure our success by the value we deliver to our clients</p>
+                    </div>
+                    <div class="philosophy-card">
+                        <i class="fas fa-headset"></i>
+                        <h5>Client Focused</h5>
+                        <p>Your needs are our priority, with personalized solutions for every challenge</p>
+                    </div>
+                    <div class="philosophy-card">
+                        <i class="fas fa-sync-alt"></i>
+                        <h5>Continuous Innovation</h5>
+                        <p>Embracing modern technology and methods to deliver superior results</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Logo Story Section -->
-    <section id="logo-story" class="logo-story-section">
+    <!-- Services Section -->
+    <section id="services" class="services">
         <div class="container">
-            <div class="fade-in">
-                <h2>The Story Behind Our Logo</h2>
-                <p>Every element of the Aquasphere logo has been carefully crafted to represent our commitment to marine excellence and sustainable resource management.</p>
-                
-                <div class="story-grid">
-                    <div class="story-card">
-                        <div class="story-icon">
-                            <img src="assets/images/droplet.png" alt="Droplet Element">
-                        </div>
-                        <div class="story-content">
-                            <h3>The Marine Resources Droplet</h3>
-                            <p>Our signature droplet represents the pure value and trust we deliver to every client partnership. This single drop embodies the essence of our commitment—transparent, valuable, and essential to your business growth. Its perfect form symbolizes the clarity of our promise: to nurture lasting relationships, deliver exceptional marine resources, and create sustainable success stories with each client we serve.</p>
-                        </div>
+            <div class="section-header">
+                <h2>Our Services</h2>
+                <p>Comprehensive marine solutions tailored to your needs</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="assets/images/services/marine-inspection.webp" alt="Marine surveyor inspecting vessel" loading="lazy">
                     </div>
-                    
-                    <div class="story-card">
-                        <div class="story-icon">
-                            <img src="assets/images/wave.png" alt="Wave Element">
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <i class="fas fa-clipboard-check"></i>
                         </div>
-                        <div class="story-content">
-                            <h3>The Ocean Wave</h3>
-                            <p>The wave represents the continuous flow of partnership and communication we maintain with our clients. It symbolizes momentum, growth, and the dynamic nature of successful business relationships. In our primary logo, the droplet rests perfectly balanced on this wave, illustrating the harmonious relationship we cultivate with every client. This wave motif flows through our entire brand, representing our commitment to seamless collaboration and the endless possibilities we create together.</p>
-                        </div>
+                        <h3>Marine Inspection</h3>
+                        <p>Comprehensive vessel inspections and bunker surveys conducted by certified marine professionals using advanced mass flow meter equipment, ensuring precise fuel quantity verification and compliance with international maritime standards.</p>
                     </div>
-                    
-                    <div class="story-card full-width">
-                        <div class="story-icon">
-                            <img src="assets/images/letterhead.png" alt="Unified Design">
+                </div>
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="assets/images/services/ship-agency.webp" alt="Container ship entering port with tugboat assistance" loading="lazy">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <i class="fas fa-anchor"></i>
                         </div>
-                        <div class="story-content">
-                            <h3>Unified Design Philosophy</h3>
-                            <p>The letterhead version unites all elements to represent our comprehensive approach to client solutions. This harmonious design reflects how we bring together expertise, resources, and dedication to serve each client's unique needs. The horizontal layout symbolizes our expansive reach and ability to deliver integrated solutions that flow seamlessly into your business operations.</p>
+                        <h3>Ship Agency Services</h3>
+                        <p>Full-service ship agency support including port clearances, crew changes, and vessel logistics management.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="assets/images/services/marine-trading.webp" alt="Maritime trading office with global shipping data" loading="lazy">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <i class="fas fa-chart-line"></i>
                         </div>
+                        <h3>Marine Brokerage & Trading</h3>
+                        <p>Expert brokerage services and trading solutions for vessels, equipment, and marine resources.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Color Section -->
-    <section id="colors" class="color-section">
+    <!-- Why Choose Us Section -->
+    <section id="why-choose-us" class="why-choose-us">
+        <div class="ocean-bg"></div>
         <div class="container">
-            <div class="fade-in">
-                <h2>Brand Colors</h2>
-                <p>Our color palette reflects growth, reliability, and professionalism in marine resource management.</p>
+            <div class="section-header">
+                <h2>Why Choose Aquasphere?</h2>
+                <p class="section-subtitle">Your success is our mission. We combine expertise, innovation, and dedication to deliver unmatched marine solutions.</p>
+            </div>
+            
+            <div class="stats-row">
+                <div class="stat-item">
+                    <div class="stat-number" data-target="500">0</div>
+                    <div class="stat-label">Vessels Inspected</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="15">0</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="98">0</div>
+                    <div class="stat-label">Client Satisfaction %</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="24">0</div>
+                    <div class="stat-label">Hour Support</div>
+                </div>
+            </div>
+            
+            <div class="value-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <h3>One-Stop Solution</h3>
+                    <p>Complete marine services portfolio from inspection to trading, eliminating the need for multiple vendors.</p>
+                    <ul class="value-features">
+                        <li>Integrated service approach</li>
+                        <li>Streamlined operations</li>
+                        <li>Cost-effective solutions</li>
+                    </ul>
+                </div>
                 
-                <div class="color-cards">
-                    <div class="color-card">
-                        <div class="color-display color-primary" data-color="#3C941B">
-                        </div>
-                        <div class="color-details">
-                            <h3>Primary Green</h3>
-                            <div class="color-specs">
-                                <div class="spec-item">
-                                    <span class="spec-label">HEX</span>
-                                    <span class="spec-value">#3C941B</span>
-                                </div>
-                                <div class="spec-item">
-                                    <span class="spec-label">RGB</span>
-                                    <span class="spec-value">60, 148, 27</span>
-                                </div>
-                            </div>
-                            <p class="color-usage">Primary actions, headlines, and key brand elements</p>
+                <div class="value-card featured">
+                    <div class="featured-badge">Most Popular</div>
+                    <div class="value-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3>Expert Team</h3>
+                    <p>Certified marine professionals with decades of combined experience in the maritime industry.</p>
+                    <ul class="value-features">
+                        <li>Certified surveyors</li>
+                        <li>Industry specialists</li>
+                        <li>Continuous training</li>
+                    </ul>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-globe-asia"></i>
+                    </div>
+                    <h3>Global Network</h3>
+                    <p>Strategic partnerships worldwide ensuring seamless service delivery across international waters.</p>
+                    <ul class="value-features">
+                        <li>International coverage</li>
+                        <li>Local expertise</li>
+                        <li>24/7 coordination</li>
+                    </ul>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>24/7 Availability</h3>
+                    <p>Round-the-clock support ensuring your operations never stop, no matter the time zone.</p>
+                    <ul class="value-features">
+                        <li>Emergency response</li>
+                        <li>Real-time updates</li>
+                        <li>Dedicated support</li>
+                    </ul>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Proven Track Record</h3>
+                    <p>Consistent delivery excellence with a portfolio of successful projects and satisfied clients.</p>
+                    <ul class="value-features">
+                        <li>500+ inspections</li>
+                        <li>Zero incidents</li>
+                        <li>Industry recognition</li>
+                    </ul>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <h3>Cost-Effective</h3>
+                    <p>Competitive pricing without compromising quality, maximizing value for your investment.</p>
+                    <ul class="value-features">
+                        <li>Transparent pricing</li>
+                        <li>No hidden costs</li>
+                        <li>ROI focused</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="trust-section">
+                <h3>Trusted by Industry Leaders</h3>
+                <p>Join the growing number of companies that rely on Aquasphere for their marine service needs</p>
+                <a href="#contact" class="btn btn-primary">
+                    Start Your Partnership
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="contact-background">
+            <img src="assets/images/contact/malaysia-port.webp" alt="Malaysian port facility at dusk" class="contact-bg-image" loading="lazy">
+            <div class="contact-overlay"></div>
+        </div>
+        <div class="container">
+            <div class="section-header">
+                <h2>Get In Touch</h2>
+                <p>We're here to help with all your marine service needs</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+60 3-1234 5678</p>
                         </div>
                     </div>
-                    
-                    <div class="color-card">
-                        <div class="color-display color-secondary" data-color="#005C88">
-                        </div>
-                        <div class="color-details">
-                            <h3>Secondary Blue</h3>
-                            <div class="color-specs">
-                                <div class="spec-item">
-                                    <span class="spec-label">HEX</span>
-                                    <span class="spec-value">#005C88</span>
-                                </div>
-                                <div class="spec-item">
-                                    <span class="spec-label">RGB</span>
-                                    <span class="spec-value">0, 92, 136</span>
-                                </div>
-                            </div>
-                            <p class="color-usage">Supporting elements, accents, and complementary design</p>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@aquaspheremarine.com</p>
                         </div>
                     </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Office</h4>
+                            <p>Kuala Lumpur, Malaysia</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Operating Hours</h4>
+                            <p>Monday - Friday: 9:00 AM - 6:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-visual">
+                    <img src="design-spec/assets/images/main.png" alt="Aquasphere Marine Services" class="contact-logo">
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Typography Section -->
-    <section id="typography" class="typography-section">
+    <!-- Footer -->
+    <footer class="footer">
         <div class="container">
-            <div class="fade-in">
-                <h2>Typography</h2>
-                <p>Our typography choices balance modernity with readability across all applications.</p>
-                
-                <div class="font-showcase">
-                    <div class="font-item">
-                        <h4 style="color: var(--primary-green);">Primary Font: Raleway</h4>
-                        <p style="text-align: left;">Used for headlines, titles, and brand statements</p>
-                        <div class="font-samples">
-                            <div class="font-sample" style="font-family: 'Raleway', 'Inter', sans-serif;">
-                                <div style="font-size: 2rem; font-weight: 600; margin-bottom: 0.5rem;">Aquasphere Innovation</div>
-                                <div style="font-size: 1.25rem;">Marine Excellence Through Technology</div>
-                                <div style="font-size: 1rem; color: var(--text-light); margin-top: 1rem;">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>1234567890</div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="font-item">
-                        <h4 style="color: var(--primary-green);">Secondary Font: Inter</h4>
-                        <p style="text-align: left;">Used for body text, UI elements, and supporting content</p>
-                        <div class="font-samples">
-                            <div class="font-sample">
-                                <div style="font-size: 1.5rem; font-weight: 600; margin-bottom: 0.5rem;">Clear Communication</div>
-                                <div style="font-size: 1rem; line-height: 1.7;">Inter provides excellent readability across all devices and sizes. Perfect for long-form content and user interfaces.</div>
-                                <div style="font-size: 0.875rem; color: var(--text-light); margin-top: 1rem;">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>1234567890</div>
-                            </div>
-                        </div>
-                    </div>
+            <div class="footer-content">
+                <img src="design-spec/assets/images/letterhead.png" alt="Aquasphere Marine Services" class="footer-logo">
+                <div class="footer-links">
+                    <a href="#services">Services</a>
+                    <a href="#about">About</a>
+                    <a href="#contact">Contact</a>
                 </div>
+                <p class="copyright">© 2025 Aquasphere Marine Services Sdn Bhd. All rights reserved.</p>
             </div>
         </div>
-    </section>
+    </footer>
 
-    <!-- Usage Guidelines -->
-    <section id="guidelines" class="guidelines-section">
-        <div class="container">
-            <div class="fade-in">
-                <h2>Usage Guidelines</h2>
-                <p>Follow these guidelines to maintain brand consistency across all touchpoints.</p>
-                
-                <div class="guidelines-grid">
-                    <div class="guideline-card">
-                        <h3>Logo Usage</h3>
-                        <ul style="list-style: none; padding: 0;">
-                            <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
-                                <span style="position: absolute; left: 0; color: var(--primary-green); font-weight: bold;">•</span>
-                                Maintain clear space around the logo
-                            </li>
-                            <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
-                                <span style="position: absolute; left: 0; color: var(--primary-green); font-weight: bold;">•</span>
-                                Never distort or rotate the logo
-                            </li>
-                            <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
-                                <span style="position: absolute; left: 0; color: var(--primary-green); font-weight: bold;">•</span>
-                                Use appropriate variation for context
-                            </li>
-                            <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
-                                <span style="position: absolute; left: 0; color: var(--primary-green); font-weight: bold;">•</span>
-                                Ensure sufficient contrast with background
-                            </li>
-                        </ul>
-                    </div>
-                    
-                    <div class="guideline-card">
-                        <h3>Color Application</h3>
-                        <ul style="list-style: none; padding: 0;">
-                            <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
-                                <span style="position: absolute; left: 0; color: var(--primary-green); font-weight: bold;">•</span>
-                                Primary green for main CTAs and headlines
-                            </li>
-                            <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
-                                <span style="position: absolute; left: 0; color: var(--primary-green); font-weight: bold;">•</span>
-                                Secondary blue for supporting elements
-                            </li>
-                            <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
-                                <span style="position: absolute; left: 0; color: var(--primary-green); font-weight: bold;">•</span>
-                                Maintain 60-30-10 color ratio
-                            </li>
-                            <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
-                                <span style="position: absolute; left: 0; color: var(--primary-green); font-weight: bold;">•</span>
-                                Use white space effectively
-                            </li>
-                        </ul>
-                    </div>
-                    
-                    <div class="guideline-card">
-                        <h3>Typography Rules</h3>
-                        <ul style="list-style: none; padding: 0;">
-                            <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
-                                <span style="position: absolute; left: 0; color: var(--primary-green); font-weight: bold;">•</span>
-                                Raleway for headlines and emphasis
-                            </li>
-                            <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
-                                <span style="position: absolute; left: 0; color: var(--primary-green); font-weight: bold;">•</span>
-                                Inter for body text and UI
-                            </li>
-                            <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
-                                <span style="position: absolute; left: 0; color: var(--primary-green); font-weight: bold;">•</span>
-                                Maintain hierarchy with size and weight
-                            </li>
-                            <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
-                                <span style="position: absolute; left: 0; color: var(--primary-green); font-weight: bold;">•</span>
-                                Ensure readability with proper spacing
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Toast Notification -->
-    <div class="toast" id="toast"></div>
-
-    <!-- Lightbox -->
-    <div class="lightbox" id="lightbox">
-        <div class="lightbox-content">
-            <span class="lightbox-close">&times;</span>
-            <div class="lightbox-img-container" id="lightbox-img-container">
-                <!-- SVG or IMG will be inserted here -->
-            </div>
-        </div>
-    </div>
-
+    <!-- Custom JavaScript -->
     <script src="assets/js/main.js"></script>
 </body>
 </html>

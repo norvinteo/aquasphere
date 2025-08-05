@@ -1,327 +1,456 @@
-// Mobile Menu Toggle
-const menuToggle = document.querySelector('.menu-toggle');
-const navMenu = document.querySelector('.nav-menu');
-const navLinks = document.querySelectorAll('.nav-link');
-
-menuToggle.addEventListener('click', () => {
-    navMenu.classList.toggle('active');
-    menuToggle.innerHTML = navMenu.classList.contains('active') ? 
-        '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
-});
-
-navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-        navMenu.classList.remove('active');
-        menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+// Wait for DOM to load
+document.addEventListener('DOMContentLoaded', function() {
+    // Mobile Navigation Toggle
+    const navToggle = document.getElementById('navToggle');
+    const navMenu = document.getElementById('navMenu');
+    const navLinks = document.querySelectorAll('.nav-link');
+    
+    navToggle.addEventListener('click', function() {
+        navMenu.classList.toggle('active');
+        navToggle.classList.toggle('active');
     });
-});
-
-// Smooth Scrolling and Active Nav
-navLinks.forEach(link => {
-    link.addEventListener('click', (e) => {
-        e.preventDefault();
-        const sectionId = link.getAttribute('data-section');
-        const section = document.getElementById(sectionId);
-        section.scrollIntoView({ behavior: 'smooth' });
-    });
-});
-
-// Progress Bar and Active Section
-const sections = document.querySelectorAll('section');
-const progressBar = document.querySelector('.progress-bar');
-
-function updateProgress() {
-    const scrolled = window.scrollY;
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = (scrolled / maxScroll) * 100;
-    progressBar.style.width = progress + '%';
-
-    // Update active nav link
-    sections.forEach(section => {
-        const rect = section.getBoundingClientRect();
-        if (rect.top <= 100 && rect.bottom >= 100) {
-            const id = section.getAttribute('id');
-            navLinks.forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('data-section') === id) {
-                    link.classList.add('active');
-                }
-            });
-        }
-    });
-}
-
-window.addEventListener('scroll', updateProgress);
-
-// Scroll Indicator
-const scrollIndicator = document.querySelector('.scroll-indicator');
-scrollIndicator.addEventListener('click', () => {
-    document.getElementById('logos').scrollIntoView({ behavior: 'smooth' });
-});
-
-// Intersection Observer for Animations
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-};
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-        }
-    });
-}, observerOptions);
-
-document.querySelectorAll('.fade-in').forEach(el => {
-    observer.observe(el);
-});
-
-// Color Copy to Clipboard
-const colorDisplays = document.querySelectorAll('.color-display');
-const toast = document.getElementById('toast');
-
-colorDisplays.forEach(display => {
-    display.addEventListener('click', () => {
-        const color = display.getAttribute('data-color');
-        navigator.clipboard.writeText(color).then(() => {
-            showToast(`Copied ${color} to clipboard!`);
+    
+    // Close mobile menu when link is clicked
+    navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+            navMenu.classList.remove('active');
+            navToggle.classList.remove('active');
         });
     });
-});
-
-function showToast(message) {
-    toast.textContent = message;
-    toast.classList.add('show');
-    setTimeout(() => {
-        toast.classList.remove('show');
-    }, 3000);
-}
-
-// Enhanced Lightbox for Logos
-const lightbox = document.getElementById('lightbox');
-const lightboxContainer = document.getElementById('lightbox-img-container');
-const lightboxClose = document.querySelector('.lightbox-close');
-const logoItems = document.querySelectorAll('.logo-item');
-let currentZoom = 1;
-let currentImageSrc = '';
-
-// Create zoom controls
-function createZoomControls() {
-    const zoomControls = document.createElement('div');
-    zoomControls.className = 'zoom-controls';
-    zoomControls.innerHTML = `
-        <button class="zoom-btn zoom-out" title="Zoom Out"><span>−</span></button>
-        <span class="zoom-level">100%</span>
-        <button class="zoom-btn zoom-in" title="Zoom In"><span>+</span></button>
-        <button class="zoom-btn zoom-reset" title="Reset Zoom"><span>⟲</span></button>
-    `;
-    return zoomControls;
-}
-
-// Image loading with spinner
-function loadImageWithSpinner(src, alt) {
-    lightboxContainer.innerHTML = '<div class="loading-spinner"></div>';
     
-    const img = document.createElement('img');
-    img.src = src;
-    img.alt = alt || 'Logo Preview';
-    img.style.maxWidth = '100%';
-    img.style.maxHeight = '70vh';
-    img.style.width = 'auto';
-    img.style.height = 'auto';
-    img.style.transition = 'transform 0.3s ease';
-    img.style.transform = `scale(${currentZoom})`;
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    let lastScroll = 0;
     
-    img.onload = () => {
-        lightboxContainer.innerHTML = '';
-        lightboxContainer.appendChild(img);
+    window.addEventListener('scroll', function() {
+        const currentScroll = window.pageYOffset;
         
-        // Add zoom controls
-        const controls = createZoomControls();
-        lightboxContainer.appendChild(controls);
+        if (currentScroll > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
         
-        // Setup zoom functionality
-        setupZoomControls(img);
-        
-        lightbox.classList.add('active');
-        currentImageSrc = src;
-    };
+        lastScroll = currentScroll;
+    });
     
-    img.onerror = () => {
-        lightboxContainer.innerHTML = '<p style="color: #666;">Failed to load image</p>';
-        lightbox.classList.add('active');
-    };
-}
-
-// Setup zoom controls
-function setupZoomControls(img) {
-    const zoomIn = lightboxContainer.querySelector('.zoom-in');
-    const zoomOut = lightboxContainer.querySelector('.zoom-out');
-    const zoomReset = lightboxContainer.querySelector('.zoom-reset');
-    const zoomLevel = lightboxContainer.querySelector('.zoom-level');
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                const navHeight = navbar.offsetHeight;
+                const targetPosition = target.offsetTop - navHeight;
+                
+                window.scrollTo({
+                    top: targetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
     
-    function updateZoom(newZoom) {
-        currentZoom = Math.max(0.5, Math.min(3, newZoom));
-        img.style.transform = `scale(${currentZoom})`;
-        zoomLevel.textContent = Math.round(currentZoom * 100) + '%';
+    // Active navigation link on scroll
+    const sections = document.querySelectorAll('section');
+    
+    function setActiveNav() {
+        const scrollPosition = window.pageYOffset + navbar.offsetHeight + 50;
         
-        zoomOut.disabled = currentZoom <= 0.5;
-        zoomIn.disabled = currentZoom >= 3;
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.offsetHeight;
+            const sectionId = section.getAttribute('id');
+            
+            if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${sectionId}`) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+        });
     }
     
-    zoomIn.addEventListener('click', () => updateZoom(currentZoom + 0.25));
-    zoomOut.addEventListener('click', () => updateZoom(currentZoom - 0.25));
-    zoomReset.addEventListener('click', () => updateZoom(1));
-}
-
-// Lightbox click handler
-logoItems.forEach(item => {
-    item.addEventListener('click', (e) => {
-        e.preventDefault();
-        const logoImg = item.querySelector('img');
-        if (logoImg) {
-            currentZoom = 1;
-            loadImageWithSpinner(logoImg.src, logoImg.alt);
+    window.addEventListener('scroll', setActiveNav);
+    setActiveNav();
+    
+    // GSAP Animations
+    gsap.registerPlugin(ScrollTrigger);
+    
+    // Hero animations
+    gsap.timeline()
+        .to('.hero-logo', {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 1.2,
+            ease: 'power3.out'
+        })
+        .to('.hero-title', {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: 'power2.out'
+        }, '-=0.6')
+        .to('.hero-subtitle', {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: 'power2.out'
+        }, '-=0.7')
+        .to('.hero .btn-primary', {
+            opacity: 1,
+            scale: 1,
+            duration: 0.8,
+            ease: 'back.out(1.7)'
+        }, '-=0.5')
+        .to('.scroll-indicator', {
+            opacity: 0.8,
+            duration: 1,
+            ease: 'power2.out'
+        }, '-=0.3');
+    
+    // Floating animation for hero logo
+    gsap.to('.hero-logo', {
+        y: -10,
+        duration: 3,
+        repeat: -1,
+        yoyo: true,
+        ease: 'power1.inOut'
+    });
+    
+    // Section animations on scroll
+    gsap.utils.toArray('.section-header').forEach(header => {
+        gsap.fromTo(header, 
+            {
+                opacity: 0,
+                y: 30
+            },
+            {
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                scrollTrigger: {
+                    trigger: header,
+                    start: 'top 80%',
+                    end: 'bottom 20%',
+                    toggleActions: 'play none none reverse'
+                }
+            }
+        );
+    });
+    
+    // About section animations
+    gsap.fromTo('.about-hero-content', 
+        {
+            opacity: 0,
+            x: -50
+        },
+        {
+            opacity: 1,
+            x: 0,
+            duration: 1,
+            scrollTrigger: {
+                trigger: '.about-hero-content',
+                start: 'top 70%'
+            }
+        }
+    );
+    
+    gsap.utils.toArray('.key-point').forEach((point, index) => {
+        gsap.fromTo(point,
+            {
+                opacity: 0,
+                y: 20,
+                rotation: -10
+            },
+            {
+                opacity: 1,
+                y: 0,
+                rotation: 0,
+                duration: 0.8,
+                delay: index * 0.2,
+                scrollTrigger: {
+                    trigger: '.key-points',
+                    start: 'top 70%'
+                }
+            }
+        );
+    });
+    
+    // Service cards animation
+    gsap.utils.toArray('.service-card').forEach((card, index) => {
+        gsap.fromTo(card,
+            {
+                opacity: 0,
+                y: 50,
+                rotationY: -30
+            },
+            {
+                opacity: 1,
+                y: 0,
+                rotationY: 0,
+                duration: 1,
+                delay: index * 0.2,
+                scrollTrigger: {
+                    trigger: '.services-grid',
+                    start: 'top 70%'
+                }
+            }
+        );
+        
+        // Hover effect removed - using CSS transitions instead
+    });
+    
+    // Stats counter animation
+    const stats = document.querySelectorAll('.stat-number');
+    const statsObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const target = parseInt(entry.target.getAttribute('data-target'));
+                const increment = target / 50;
+                let current = 0;
+                
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        entry.target.textContent = Math.ceil(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        entry.target.textContent = target + (entry.target.parentElement.querySelector('.stat-label').textContent.includes('%') ? '%' : '+');
+                    }
+                };
+                
+                updateCounter();
+                statsObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.5 });
+    
+    stats.forEach(stat => statsObserver.observe(stat));
+    
+    // Value cards animation
+    gsap.utils.toArray('.value-card').forEach((card, index) => {
+        gsap.fromTo(card,
+            {
+                opacity: 0,
+                y: 50,
+                scale: 0.9
+            },
+            {
+                opacity: 1,
+                y: 0,
+                scale: 1,
+                duration: 0.8,
+                delay: index * 0.1,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: '.value-grid',
+                    start: 'top 75%'
+                }
+            }
+        );
+    });
+    
+    // Trust section animation
+    gsap.fromTo('.trust-section',
+        {
+            opacity: 0,
+            y: 30
+        },
+        {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            scrollTrigger: {
+                trigger: '.trust-section',
+                start: 'top 80%'
+            }
+        }
+    );
+    
+    // Contact items animation
+    gsap.utils.toArray('.contact-item').forEach((item, index) => {
+        gsap.fromTo(item,
+            {
+                opacity: 0,
+                x: -30
+            },
+            {
+                opacity: 1,
+                x: 0,
+                duration: 0.8,
+                delay: index * 0.1,
+                scrollTrigger: {
+                    trigger: '.contact-info',
+                    start: 'top 70%'
+                }
+            }
+        );
+    });
+    
+    // Parallax effect for hero background
+    gsap.to('.wave-overlay', {
+        yPercent: 50,
+        ease: 'none',
+        scrollTrigger: {
+            trigger: '.hero',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true
         }
     });
-});
-
-// Keyboard navigation for lightbox
-document.addEventListener('keydown', (e) => {
-    if (lightbox.classList.contains('active')) {
-        switch(e.key) {
-            case 'Escape':
-                closeLightbox();
-                break;
-            case '+':
-            case '=':
-                const zoomInBtn = lightboxContainer.querySelector('.zoom-in');
-                if (zoomInBtn && !zoomInBtn.disabled) zoomInBtn.click();
-                break;
-            case '-':
-            case '_':
-                const zoomOutBtn = lightboxContainer.querySelector('.zoom-out');
-                if (zoomOutBtn && !zoomOutBtn.disabled) zoomOutBtn.click();
-                break;
-            case '0':
-                const zoomResetBtn = lightboxContainer.querySelector('.zoom-reset');
-                if (zoomResetBtn) zoomResetBtn.click();
-                break;
-        }
-    }
-});
-
-function closeLightbox() {
-    lightbox.classList.remove('active');
-    currentZoom = 1;
-}
-
-lightboxClose.addEventListener('click', closeLightbox);
-
-lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox) {
-        closeLightbox();
-    }
-});
-
-// Touch/Swipe Support for Mobile
-let touchStartX = 0;
-let touchEndX = 0;
-let currentSection = 0;
-
-document.addEventListener('touchstart', (e) => {
-    touchStartX = e.changedTouches[0].screenX;
-});
-
-document.addEventListener('touchend', (e) => {
-    touchEndX = e.changedTouches[0].screenX;
-    handleSwipe();
-});
-
-function handleSwipe() {
-    const swipeThreshold = 50;
-    const diff = touchStartX - touchEndX;
-
-    if (Math.abs(diff) > swipeThreshold) {
-        if (diff > 0 && currentSection < sections.length - 1) {
-            // Swipe left - next section
-            currentSection++;
-        } else if (diff < 0 && currentSection > 0) {
-            // Swipe right - previous section
-            currentSection--;
-        }
-        sections[currentSection].scrollIntoView({ behavior: 'smooth' });
-    }
-}
-
-// Update current section on scroll
-window.addEventListener('scroll', () => {
-    sections.forEach((section, index) => {
-        const rect = section.getBoundingClientRect();
-        if (rect.top >= -100 && rect.top <= 100) {
-            currentSection = index;
-        }
-    });
-});
-
-// Navbar hide on scroll down, show on scroll up
-let lastScrollTop = 0;
-const navbar = document.querySelector('.navbar');
-
-window.addEventListener('scroll', () => {
-    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
     
-    if (scrollTop > lastScrollTop && scrollTop > 100) {
-        navbar.style.transform = 'translateY(-100%)';
+    // Particle effect (optional - subtle bubbles)
+    function createBubble() {
+        const bubble = document.createElement('div');
+        bubble.style.cssText = `
+            position: absolute;
+            width: ${Math.random() * 6 + 2}px;
+            height: ${Math.random() * 6 + 2}px;
+            background-color: rgba(0, 92, 136, ${Math.random() * 0.2 + 0.1});
+            border-radius: 50%;
+            bottom: -20px;
+            left: ${Math.random() * 100}%;
+            pointer-events: none;
+        `;
+        
+        document.querySelector('.hero').appendChild(bubble);
+        
+        gsap.to(bubble, {
+            y: -window.innerHeight - 100,
+            x: (Math.random() - 0.5) * 200,
+            duration: Math.random() * 10 + 10,
+            ease: 'none',
+            onComplete: () => bubble.remove()
+        });
+    }
+    
+    // Create bubbles periodically
+    setInterval(createBubble, 2000);
+    
+    // Reduce motion for accessibility
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    
+    if (prefersReducedMotion) {
+        gsap.globalTimeline.timeScale(0);
+        ScrollTrigger.getAll().forEach(st => st.kill());
+    }
+});
+
+// Image loading handling
+document.querySelectorAll('img').forEach(img => {
+    // Remove any transform styles that might be interfering
+    img.style.transform = '';
+    
+    if (img.complete) {
+        img.classList.add('loaded');
     } else {
-        navbar.style.transform = 'translateY(0)';
+        img.addEventListener('load', function() {
+            this.classList.add('loaded');
+            // Ensure transform is reset after load
+            this.style.transform = '';
+        });
+        img.addEventListener('error', function() {
+            console.error('Failed to load image:', this.src);
+            this.classList.add('loaded'); // Still fade in even if error
+        });
     }
-    
-    lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
 });
 
-// Dark Mode Toggle
-function createDarkModeToggle() {
-    const darkModeToggle = document.createElement('button');
-    darkModeToggle.className = 'dark-mode-toggle';
-    darkModeToggle.innerHTML = '<i class="fas fa-moon"></i>';
-    darkModeToggle.title = 'Toggle Dark Mode';
-    document.body.appendChild(darkModeToggle);
-    
-    // Check for saved preference
-    const darkMode = localStorage.getItem('darkMode') === 'true';
-    if (darkMode) {
-        document.body.classList.add('dark-mode');
-        darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+// About section animations
+gsap.fromTo('.about-hero-visual',
+    {
+        opacity: 0,
+        x: 50,
+        scale: 0.9
+    },
+    {
+        opacity: 1,
+        x: 0,
+        scale: 1,
+        duration: 1,
+        scrollTrigger: {
+            trigger: '.about-hero-visual',
+            start: 'top 70%'
+        }
     }
-    
-    darkModeToggle.addEventListener('click', () => {
-        document.body.classList.toggle('dark-mode');
-        const isDark = document.body.classList.contains('dark-mode');
-        localStorage.setItem('darkMode', isDark);
-        darkModeToggle.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
-    });
-}
+);
 
-// Removed download all button functionality
+// Value propositions animation
+gsap.utils.toArray('.value-prop').forEach((prop, index) => {
+    gsap.fromTo(prop,
+        {
+            opacity: 0,
+            y: 30,
+            scale: 0.9
+        },
+        {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.8,
+            delay: index * 0.15,
+            ease: 'power3.out',
+            scrollTrigger: {
+                trigger: '.about-values',
+                start: 'top 75%'
+            }
+        }
+    );
+});
 
-// Image preloading for better performance
-function preloadImages() {
-    const imagePaths = [
-        'assets/images/main.png',
-        'assets/images/logo only.png',
-        'assets/images/letterhead.png'
-    ];
-    
-    imagePaths.forEach(path => {
-        const img = new Image();
-        img.src = path;
-    });
-}
+// Philosophy cards animation
+gsap.utils.toArray('.philosophy-card').forEach((card, index) => {
+    gsap.fromTo(card,
+        {
+            opacity: 0,
+            y: 40,
+            scale: 0.9
+        },
+        {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.8,
+            delay: index * 0.1,
+            ease: 'back.out(1.2)',
+            scrollTrigger: {
+                trigger: '.philosophy-cards',
+                start: 'top 80%'
+            }
+        }
+    );
+});
 
-// Initialize everything when DOM is loaded
-document.addEventListener('DOMContentLoaded', () => {
-    createDarkModeToggle();
-    preloadImages();
+// Floating card animation
+gsap.fromTo('.floating-card',
+    {
+        opacity: 0,
+        scale: 0
+    },
+    {
+        opacity: 1,
+        scale: 1,
+        duration: 0.6,
+        delay: 1.2,
+        ease: 'back.out(1.7)',
+        scrollTrigger: {
+            trigger: '.about-hero-visual',
+            start: 'top 60%'
+        }
+    }
+);
+
+// Service images parallax effect - REMOVED
+// Parallax effect disabled per user request
+
+// Contact background parallax - REMOVED
+// Parallax effect disabled to prevent gap issues
+
+// Loading animation
+window.addEventListener('load', function() {
+    document.body.classList.add('loaded');
 });
