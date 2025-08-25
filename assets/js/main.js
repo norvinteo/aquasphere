@@ -271,25 +271,121 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     );
     
-    // Contact items animation
-    gsap.utils.toArray('.contact-item').forEach((item, index) => {
-        gsap.fromTo(item,
-            {
-                opacity: 0,
-                x: -30
-            },
-            {
-                opacity: 1,
-                x: 0,
-                duration: 0.8,
-                delay: index * 0.1,
-                scrollTrigger: {
-                    trigger: '.contact-info',
-                    start: 'top 70%'
-                }
+    // Contact form animation
+    gsap.fromTo('.contact-form',
+        {
+            opacity: 0,
+            y: 30
+        },
+        {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            scrollTrigger: {
+                trigger: '.contact-form',
+                start: 'top 70%'
             }
-        );
-    });
+        }
+    );
+    
+    // Contact form submission (matching the working example exactly)
+    const contactForm = document.getElementById('contactForm');
+    const formMessage = document.getElementById('formMessage');
+    
+    if (contactForm) {
+        contactForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+            console.log("Form submission started");
+            
+            // Basic validation
+            const form = this;
+            const requiredFields = form.querySelectorAll('[required]');
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    field.style.borderColor = '#e53e3e';
+                    isValid = false;
+                    console.log("Invalid field:", field.name);
+                } else {
+                    field.style.borderColor = '#cbd5e0';
+                }
+            });
+            
+            if (isValid) {
+                console.log("Form is valid, preparing to submit");
+                
+                // Update button state
+                const submitBtn = form.querySelector('button[type="submit"]');
+                const originalBtnText = submitBtn.innerHTML;
+                submitBtn.innerHTML = 'Sending... <i class="fas fa-spinner fa-spin"></i>';
+                submitBtn.disabled = true;
+                
+                // Use XMLHttpRequest exactly like the working example
+                const xhr = new XMLHttpRequest();
+                xhr.open('POST', 'https://n8n.bebo.studio/webhook/3d5f5e4f-3468-4571-9e62-c93a6cbb4b44', true);
+            
+            xhr.onload = function() {
+                console.log("Response received:", xhr.status);
+                if (xhr.status >= 200 && xhr.status < 300) {
+                    console.log("Success response:", xhr.responseText);
+                    formMessage.innerHTML = '<div class="success-message"><i class="fas fa-check-circle"></i> Thank you for your message. We will get back to you soon!</div>';
+                    formMessage.style.display = 'block';
+                    contactForm.reset();
+                } else {
+                    console.error("Error response:", xhr.status, xhr.statusText, xhr.responseText);
+                    formMessage.innerHTML = '<div class="error-message"><i class="fas fa-exclamation-circle"></i> Sorry, there was an error sending your message. Please try again.</div>';
+                    formMessage.style.display = 'block';
+                }
+                // Reset button state
+                submitBtn.innerHTML = originalBtnText;
+                submitBtn.disabled = false;
+                
+                // Hide message after 5 seconds
+                setTimeout(() => {
+                    formMessage.style.display = 'none';
+                }, 5000);
+            };
+            
+            xhr.onerror = function() {
+                console.error("Network error occurred");
+                formMessage.innerHTML = '<div class="error-message"><i class="fas fa-exclamation-circle"></i> Network error. Please check your connection and try again.</div>';
+                formMessage.style.display = 'block';
+                // Reset button state
+                submitBtn.innerHTML = originalBtnText;
+                submitBtn.disabled = false;
+                setTimeout(() => {
+                    formMessage.style.display = 'none';
+                }, 5000);
+            };
+            
+            try {
+                // EXACTLY like the working example - FormData with no headers
+                const formData = new FormData(form);
+                
+                console.log("Form data prepared, sending request...");
+                
+                // Log form data (for debugging)
+                for (let pair of formData.entries()) {
+                    console.log(pair[0] + ': ' + pair[1]);
+                }
+                
+                // Send FormData - DO NOT set any headers
+                xhr.send(formData);
+            } catch (error) {
+                console.error("Error preparing form data:", error);
+                formMessage.innerHTML = '<div class="error-message"><i class="fas fa-exclamation-circle"></i> Error preparing data: ' + error.message + '</div>';
+                formMessage.style.display = 'block';
+                // Reset button state
+                submitBtn.innerHTML = originalBtnText;
+                submitBtn.disabled = false;
+                setTimeout(() => {
+                    formMessage.style.display = 'none';
+                }, 5000);
+            }
+            }
+        });
+    }
     
     // Parallax effect for hero background
     gsap.to('.wave-overlay', {
@@ -454,3 +550,85 @@ gsap.fromTo('.floating-card',
 window.addEventListener('load', function() {
     document.body.classList.add('loaded');
 });
+
+// Test webhook function for debugging
+window.testWebhook = async function() {
+    console.log("=== STARTING WEBHOOK TEST ===");
+    
+    const testData = {
+        fullName: "Test User",
+        email: "test@example.com",
+        phone: "1234567890",
+        companyName: "Test Company",
+        message: "This is a test message"
+    };
+    
+    console.log("Test data:", testData);
+    
+    // Test 1: Using fetch with JSON
+    console.log("\n--- TEST 1: Fetch with JSON ---");
+    try {
+        const response1 = await fetch('https://n8n.bebo.studio/webhook-test/3d5f5e4f-3468-4571-9e62-c93a6cbb4b44', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(testData)
+        });
+        console.log("JSON Response:", response1.status, await response1.text());
+    } catch (error) {
+        console.error("JSON Error:", error);
+    }
+    
+    // Test 2: Using fetch with URL-encoded
+    console.log("\n--- TEST 2: Fetch with URL-encoded ---");
+    try {
+        const params = new URLSearchParams(testData);
+        const response2 = await fetch('https://n8n.bebo.studio/webhook-test/3d5f5e4f-3468-4571-9e62-c93a6cbb4b44', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            },
+            body: params.toString()
+        });
+        console.log("URL-encoded Response:", response2.status, await response2.text());
+    } catch (error) {
+        console.error("URL-encoded Error:", error);
+    }
+    
+    // Test 3: Using FormData
+    console.log("\n--- TEST 3: FormData ---");
+    try {
+        const formData = new FormData();
+        Object.keys(testData).forEach(key => {
+            formData.append(key, testData[key]);
+        });
+        
+        const response3 = await fetch('https://n8n.bebo.studio/webhook-test/3d5f5e4f-3468-4571-9e62-c93a6cbb4b44', {
+            method: 'POST',
+            body: formData
+        });
+        console.log("FormData Response:", response3.status, await response3.text());
+    } catch (error) {
+        console.error("FormData Error:", error);
+    }
+    
+    // Test 4: Manual URL encoding
+    console.log("\n--- TEST 4: Manual URL encoding ---");
+    try {
+        const manualEncoded = 'fullName=Test%20User&email=test@example.com&phone=1234567890&companyName=Test%20Company&message=This%20is%20a%20test%20message';
+        const response4 = await fetch('https://n8n.bebo.studio/webhook-test/3d5f5e4f-3468-4571-9e62-c93a6cbb4b44', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            },
+            body: manualEncoded
+        });
+        console.log("Manual encoded Response:", response4.status, await response4.text());
+    } catch (error) {
+        console.error("Manual encoded Error:", error);
+    }
+    
+    console.log("\n=== TEST COMPLETE ===");
+    console.log("Check n8n to see which format(s) received data correctly");
+};
